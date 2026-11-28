@@ -15,6 +15,7 @@ export default class StoreArticleController {
 		vine.object({
 			title: vine.string().minLength(3).maxLength(100),
 			summary: vine.string().minLength(3).maxLength(255),
+			ogImageTitle: vine.string().trim().maxLength(100).optional(),
 			markdownContent: vine.string().minLength(3),
 			publishedAt: vine.string().optional(),
 			// TODO: Validate that the category exists
@@ -46,6 +47,7 @@ export default class StoreArticleController {
 		const {
 			title,
 			summary,
+			ogImageTitle,
 			markdownContent,
 			publishedAt,
 			categoryId,
@@ -55,6 +57,7 @@ export default class StoreArticleController {
 		await this.createArticle.execute({
 			title,
 			summary,
+			ogImageTitle: ogImageTitle ?? null,
 			markdownContent,
 			publishedAt,
 			categoryId,

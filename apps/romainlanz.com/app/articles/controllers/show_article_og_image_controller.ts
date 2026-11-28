@@ -35,7 +35,10 @@ export default class ShowArticleOgImageController {
 			throw new RecordNotFoundException();
 		}
 
-		const image = await this.ogImageGeneratorService.generate(article.props.title, article.props.summary ?? '');
+		const image = await this.ogImageGeneratorService.generate(
+			article.props.ogImageTitle ?? article.props.title,
+			article.props.summary ?? '',
+		);
 
 		return response
 			.header('Content-Type', 'image/png')

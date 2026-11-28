@@ -4,6 +4,7 @@ import { db } from '#shared/services/db';
 interface StoreArticleDTO {
 	title: string;
 	summary: string;
+	ogImageTitle: string | null;
 	slug: string;
 	contentHtml: string;
 	contentMarkdown: string;
@@ -16,6 +17,7 @@ interface StoreArticleDTO {
 interface UpdateArticleDTO {
 	id: string;
 	summary: string;
+	ogImageTitle: string | null;
 	title: string;
 	slug: string;
 	contentHtml: string;
@@ -39,6 +41,7 @@ export class ArticleRepository {
 					title: payload.title,
 					slug: payload.slug,
 					summary: payload.summary,
+					og_image_title: payload.ogImageTitle,
 					content_html: payload.contentHtml,
 					content_markdown: payload.contentMarkdown,
 					reading_time: payload.readingTime,
@@ -63,6 +66,7 @@ export class ArticleRepository {
 				.set({
 					title: payload.title,
 					summary: payload.summary,
+					og_image_title: payload.ogImageTitle,
 					slug: payload.slug,
 					content_html: payload.contentHtml,
 					content_markdown: payload.contentMarkdown,

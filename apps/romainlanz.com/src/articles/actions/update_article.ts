@@ -8,6 +8,7 @@ interface UpdateArticleInput {
 	id: string;
 	title: string;
 	summary: string;
+	ogImageTitle: string | null;
 	slug: string;
 	markdownContent: string;
 	publishedAt: string | undefined;
@@ -33,6 +34,7 @@ export class UpdateArticle {
 			id: input.id,
 			title: input.title,
 			summary: input.summary,
+			ogImageTitle: input.ogImageTitle,
 			slug: input.slug,
 			contentHtml: markdownHtml.toString(),
 			contentMarkdown: input.markdownContent,

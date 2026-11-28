@@ -7,6 +7,7 @@ import { MarkdownCompiler } from '#articles/services/markdown_compiler';
 interface CreateArticleInput {
 	title: string;
 	summary: string;
+	ogImageTitle: string | null;
 	markdownContent: string;
 	publishedAt: string | undefined;
 	categoryId: string;
@@ -26,6 +27,7 @@ export class CreateArticle {
 		return this.repository.create({
 			title: input.title,
 			summary: input.summary,
+			ogImageTitle: input.ogImageTitle,
 			contentHtml: markdownHtml.toString(),
 			contentMarkdown: input.markdownContent,
 			readingTime: Math.ceil((input.markdownContent.split(' ').length || 0) / 238),

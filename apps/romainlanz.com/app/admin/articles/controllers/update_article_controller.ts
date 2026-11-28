@@ -17,6 +17,7 @@ export default class UpdateArticleController {
 		vine.object({
 			title: vine.string().minLength(3).maxLength(100),
 			summary: vine.string().minLength(3).maxLength(255),
+			ogImageTitle: vine.string().trim().maxLength(100).optional(),
 			markdownContent: vine.string().minLength(3),
 			slug: vine.string().minLength(3),
 			publishedAt: vine.string().optional(),
@@ -55,6 +56,7 @@ export default class UpdateArticleController {
 		const {
 			title,
 			summary,
+			ogImageTitle,
 			slug,
 			markdownContent,
 			publishedAt,
@@ -66,6 +68,7 @@ export default class UpdateArticleController {
 			id: request.param('id')!,
 			title,
 			summary,
+			ogImageTitle: ogImageTitle ?? null,
 			slug,
 			markdownContent,
 			publishedAt,

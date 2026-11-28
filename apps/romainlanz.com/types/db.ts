@@ -19,6 +19,7 @@ export interface Articles {
   content_markdown: string;
   created_at: Timestamp;
   id: string;
+  og_image_title: string | null;
   published_at: Timestamp | null;
   reading_time: Generated<number>;
   slug: string;

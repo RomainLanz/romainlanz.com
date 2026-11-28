@@ -9,6 +9,7 @@ interface Properties {
 	publishedAt: DateTime | null;
 	title: string;
 	summary: string | null;
+	ogImageTitle?: string | null;
 	slug: string;
 	content: string | null;
 	readingTime: number;

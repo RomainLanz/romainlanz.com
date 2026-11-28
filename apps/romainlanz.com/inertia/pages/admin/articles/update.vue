@@ -29,6 +29,7 @@
 	const form = useForm({
 		title: article!.title,
 		summary: article!.summary,
+		ogImageTitle: article!.og_image_title ?? '',
 		slug: article!.slug,
 		markdownContent: article!.content_markdown,
 		publishedAt: toDatetimeLocalInputValue(article!.published_at),
@@ -65,7 +66,14 @@
 		<form class="flex flex-col gap-3" @submit.prevent="handleSubmit">
 			<Field v-model="form.title" label="Titre" type="text" :error-message="form.errors.title" />
 			<Field v-model="form.summary" label="Résumé" type="text" :error-message="form.errors.summary" />
-			<OgImagePreview :title="form.title" :summary="form.summary" />
+			<Field
+				v-model="form.ogImageTitle"
+				label="Titre de l’image OG"
+				type="text"
+				help-message="Optionnel. Remplace le titre sur l’image OG quand il est trop long."
+				:error-message="form.errors.ogImageTitle"
+			/>
+			<OgImagePreview :title="form.ogImageTitle || form.title" :summary="form.summary" />
 			<Field v-model="form.slug" label="Slug" type="text" :error-message="form.errors.slug" />
 			<Field
 				v-model="form.publishedAt"

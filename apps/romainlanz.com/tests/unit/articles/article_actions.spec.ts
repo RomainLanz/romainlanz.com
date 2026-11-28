@@ -28,6 +28,7 @@ test.group('Article actions', () => {
 		await new CreateArticle(repository, compiler).execute({
 			title: 'Déjà Vu Article',
 			summary: 'Summary',
+			ogImageTitle: null,
 			markdownContent: Array.from({ length: 239 }, () => 'word').join(' '),
 			publishedAt: '2026-07-30T10:00',
 			categoryId: 'category-id',
@@ -58,6 +59,7 @@ test.group('Article actions', () => {
 		await new CreateArticle(repository, compiler).execute({
 			title: 'Draft article',
 			summary: 'Summary',
+			ogImageTitle: null,
 			markdownContent: 'content',
 			publishedAt: undefined,
 			categoryId: 'category-id',
@@ -85,6 +87,7 @@ test.group('Article actions', () => {
 			id: 'article-id',
 			title: 'Updated title',
 			summary: 'Updated summary',
+			ogImageTitle: null,
 			slug: 'custom-slug',
 			markdownContent: 'updated markdown',
 			publishedAt: undefined,
@@ -116,6 +119,7 @@ test.group('Article actions', () => {
 			id: 'missing-article-id',
 			title: 'Updated title',
 			summary: 'Updated summary',
+			ogImageTitle: null,
 			slug: 'custom-slug',
 			markdownContent: 'updated markdown',
 			publishedAt: undefined,

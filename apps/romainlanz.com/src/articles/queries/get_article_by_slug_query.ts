@@ -24,6 +24,7 @@ export class GetArticleBySlugQuery {
 				'articles.title',
 				'articles.slug',
 				'articles.summary',
+				'articles.og_image_title',
 				'articles.content_html',
 				'articles.published_at',
 				'articles.reading_time',
@@ -54,6 +55,7 @@ export class GetArticleBySlugQuery {
 				slug: articleRecord.slug,
 				content: articleRecord.content_html,
 				summary: articleRecord.summary,
+				ogImageTitle: articleRecord.og_image_title,
 				publishedAt: DateTime.fromJSDate(articleRecord.published_at!),
 				readingTime: articleRecord.reading_time,
 				category: Category.create({
