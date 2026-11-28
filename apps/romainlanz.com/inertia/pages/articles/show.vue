@@ -28,12 +28,14 @@
 		<meta property="og:image" :content="ogImageUrl" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" :content="vm.article.title" />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta property="twitter:domain" content="romainlanz.com" />
 		<meta name="twitter:title" :content="vm.article.title" />
 		<meta name="twitter:description" :content="escapedSummary" />
 		<meta name="twitter:image" :content="ogImageUrl" />
+		<meta name="twitter:image:alt" :content="vm.article.title" />
 	</Head>
 
 	<div class="mx-auto max-w-7xl px-4">
