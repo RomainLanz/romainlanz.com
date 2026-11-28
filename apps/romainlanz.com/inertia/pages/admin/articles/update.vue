@@ -73,7 +73,7 @@
 				help-message="Optionnel. Remplace le titre sur l’image OG quand il est trop long."
 				:error-message="form.errors.ogImageTitle"
 			/>
-			<OgImagePreview :title="form.ogImageTitle || form.title" :summary="form.summary" />
+			<OgImagePreview :title="form.ogImageTitle.trim() || form.title" :summary="form.summary" />
 			<Field v-model="form.slug" label="Slug" type="text" :error-message="form.errors.slug" />
 			<Field
 				v-model="form.publishedAt"

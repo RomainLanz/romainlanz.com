@@ -7,6 +7,7 @@ export default class ArticlePageTransformer extends BaseTransformer<Article> {
 			article: {
 				id: this.resource.getIdentifier().toString(),
 				title: this.resource.props.title,
+				ogImageTitle: this.resource.props.ogImageTitle ?? this.resource.props.title,
 				summary: this.resource.props.summary!,
 				content: this.resource.props.content!,
 				slug: this.resource.props.slug,
