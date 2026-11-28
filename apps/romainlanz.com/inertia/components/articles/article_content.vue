@@ -114,8 +114,70 @@
 			margin-bottom: 0;
 		}
 
+		/* Tables scroll inside their card on small screens. */
+		& :global(.table-wrapper) {
+			background-color: var(--color-yellow-100);
+			border: 2px solid var(--color-gray-800);
+			border-radius: var(--radius-lg);
+			box-shadow: var(--shadow-small);
+			margin-block: 2rem;
+			overflow-x: auto;
+		}
+
+		/* Top-level tables are 8ch wider than the text on each side. */
+		& > :global(.table-wrapper) {
+			left: 50%;
+			position: relative;
+			translate: -50% 0;
+			width: min(100vw - 2rem, 96ch);
+		}
+
+		& :global(.table-wrapper) table {
+			border-collapse: collapse;
+			font-size: 1rem;
+			line-height: 1.5;
+			max-width: 100%;
+			min-width: 100%;
+			width: max-content;
+
+			@media (max-width: 640px) {
+				max-width: none;
+			}
+		}
+
+		& :global(.table-wrapper) :is(th, td) {
+			padding: 0.625rem 1rem;
+			text-align: left;
+			vertical-align: top;
+		}
+
+		& :global(.table-wrapper) :is(th, td)[align='center'] {
+			text-align: center;
+		}
+
+		& :global(.table-wrapper) :is(th, td)[align='right'] {
+			font-variant-numeric: tabular-nums;
+			text-align: right;
+		}
+
+		& :global(.table-wrapper) th {
+			background-color: var(--color-yellow-400);
+			border-bottom: 2px solid var(--color-gray-800);
+			font-weight: 700;
+		}
+
+		& :global(.table-wrapper) tbody tr + tr td {
+			border-top: 1px solid var(--color-gray-300);
+		}
+
+		& :global(.table-wrapper) tbody tr:hover td {
+			background-color: var(--color-yellow-200);
+		}
+
 		li code,
-		p code {
+		p code,
+		td code,
+		th code {
 			background-color: var(--color-yellow-400);
 			border-radius: 0.25rem;
 			color: var(--color-yellow-900);
@@ -158,8 +220,16 @@
 			overflow: auto;
 		}
 
+		& > :global(.table-wrapper) {
+			left: auto;
+			translate: none;
+			width: auto;
+		}
+
 		li code,
-		p code {
+		p code,
+		td code,
+		th code {
 			font-size: 0.925rem;
 		}
 

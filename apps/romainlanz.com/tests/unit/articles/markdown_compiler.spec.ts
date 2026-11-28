@@ -83,4 +83,20 @@ const app = 'site';
 `);
 		}, /Codegroup code blocks must define a tab attribute/);
 	});
+
+	test('wraps tables so articles can widen and scroll them', async ({ assert }) => {
+		const html = String(
+			await new MarkdownCompiler().toHtml(`
+| Name | Ops/s |
+| ---- | ----: |
+| Vine | 5000  |
+`),
+		);
+
+		assert.match(
+			html,
+			/^<div class="table-wrapper" role="region" aria-label="Tableau" tabindex="0">\s*<table>[\s\S]*<\/table><\/div>$/,
+		);
+		assert.include(html, '<td align="right">5000</td>');
+	});
 });

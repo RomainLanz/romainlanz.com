@@ -76,7 +76,7 @@
 			</div>
 
 			<div
-				class="min-h-[44rem] border-0 border-solid border-gray-800 bg-white lg:border-l-2"
+				class="min-h-[44rem] min-w-0 border-0 border-solid border-gray-800 bg-white lg:border-l-2"
 				:class="{ 'hidden lg:block': activePanel !== 'preview' }"
 			>
 				<div
