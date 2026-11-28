@@ -63,7 +63,9 @@ const today = new Date().toISOString().slice(0, 10).replaceAll('-', '');
 const prefix = `v${today}`;
 const existingTags = await run('git', ['tag', '--list', `${prefix}*`, '--sort=-version:refname']);
 const lastTag = existingTags.split('\n').filter(Boolean)[0];
-const nextTag = lastTag ? `${prefix}.${Number(lastTag.split('.').at(-1)) + 1}` : `${prefix}.1`;
+// Image Updater picks the last tag in alphabetical order, so the number is padded (.09 sorts before .10).
+const nextNumber = lastTag ? Number(lastTag.split('.').at(-1)) + 1 : 1;
+const nextTag = `${prefix}.${String(nextNumber).padStart(2, '0')}`;
 
 console.log(`\n${colors.bold('Next release:')} ${colors.cyan(nextTag)}\n`);
 
