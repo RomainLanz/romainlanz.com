@@ -4557,7 +4557,7 @@ __metadata:
     "@vitejs/plugin-vue-jsx": "npm:^5.1.6"
     storybook: "npm:^10.6.3"
     tailwind-merge: "npm:^3.7.0"
-    tailwind-variants: "npm:^3.3.1"
+    tailwind-variants: "npm:^4.1.0"
     tailwindcss: "catalog:"
     typescript: "catalog:"
     vite: "catalog:"
@@ -14792,18 +14792,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tailwind-variants@npm:^3.3.1":
-  version: 3.3.1
-  resolution: "tailwind-variants@npm:3.3.1"
-  peerDependencies:
-    tailwind-merge: ">=3.0.0"
-    tailwindcss: "*"
-  peerDependenciesMeta:
-    tailwind-merge:
-      optional: true
-    tailwindcss:
-      optional: true
-  checksum: 10c0/dd0255f545b1f395540ec694de27df4c195bd06a2d38616a27d6fbe10273fa7f1f59a50bd3276b10db7275d18fcf386975d31e16046e1aa831223cbd361aa1b2
+"tailwind-variants@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "tailwind-variants@npm:4.1.0"
+  checksum: 10c0/1802d2244b0f37b81643ed3e5b87c2ba098b5d95dd804a8213d99d190e8b23fa09b8d48cbfa358fd2728ac1b847a230a63c655900e50bd13d2ba8443bd099e6e
   languageName: node
   linkType: hard
 
