@@ -1,17 +1,6 @@
 import { HttpContext } from '@adonisjs/core/http';
 import { BaseSerializer } from '@adonisjs/core/transformers';
-
-type ApiPaginatorMetaData = {
-	total: string;
-	perPage: string;
-	currentPage: string;
-	lastPage: string;
-	firstPage: string;
-	firstPageUrl: string;
-	lastPageUrl: string;
-	nextPageUrl: string;
-	previousPageUrl: string;
-};
+import type { LucidPaginatorMetaData } from '@adonisjs/core/types/transformers';
 
 /**
  * Custom serializer for API responses that ensures consistent JSON structure
@@ -20,7 +9,7 @@ type ApiPaginatorMetaData = {
  */
 class ApiSerializer extends BaseSerializer<{
 	Wrap: 'data';
-	PaginationMetaData: ApiPaginatorMetaData;
+	PaginationMetaData: LucidPaginatorMetaData;
 }> {
 	/**
 	 * Wraps all serialized data under this key in the response object.
@@ -34,7 +23,7 @@ class ApiSerializer extends BaseSerializer<{
 	 *
 	 * @throws Error if metadata doesn't match the expected pagination structure
 	 */
-	definePaginationMetaData(metaData: unknown): ApiPaginatorMetaData {
+	definePaginationMetaData(metaData: unknown): LucidPaginatorMetaData {
 		if (!this.isLucidPaginatorMetaData(metaData)) {
 			throw new Error('Invalid pagination metadata. Expected metadata to contain pagination keys');
 		}
